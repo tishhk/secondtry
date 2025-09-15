@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Figma Site</title>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script type="module">
+    import siteData from './site.json' assert { type: 'json' };
+    const app = document.getElementById('app');
+
+    siteData.pages.forEach(page => {
+      const h1 = document.createElement('h1');
+      h1.textContent = page.title;
+      app.appendChild(h1);
+    });
+
+    siteData.buttons.forEach(button => {
+      const btn = document.createElement('a');
+      btn.textContent = button.text;
+      btn.href = button.url;
+      app.appendChild(btn);
+    });
+  </script>
+</body>
+</html>
+
